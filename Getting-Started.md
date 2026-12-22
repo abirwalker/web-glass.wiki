@@ -1,10 +1,10 @@
 ## Your first panel
 
-Use a browser with WebGPU enabled on localhost or HTTPS. This example uses Vite to serve two files. With Node.js 22.18 or later, start in a new directory:
+Use a browser with WebGPU or WebGL2. Serve the page on localhost or HTTPS to enable WebGPU where supported. This example uses Vite to serve two files. With Node.js 22.18 or later, start in a new directory:
 
 ```sh
 npm init -y
-npm install @abirwalker/web-glass@0.1.0
+npm install @abirwalker/web-glass@0.2.0
 npm install -D vite
 ```
 
@@ -30,7 +30,7 @@ Create `main.ts` alongside it:
 
 ```ts
 import {
-  Button, Context, Panel, Renderer, Ui, listen, rect, runFrames, vec2,
+  Button, Context, Panel, createRenderer, Ui, listen, rect, runFrames, vec2,
 } from '@abirwalker/web-glass';
 
 const canvas = document.querySelector<HTMLCanvasElement>('#glass')!;
@@ -39,7 +39,7 @@ backdrop.width = 0;
 const bg = backdrop.getContext('2d')!;
 
 async function start() {
-  const renderer = await Renderer.create(canvas);
+  const renderer = await createRenderer(canvas);
   const ctx = new Context();
   ctx.glyphs = renderer.text;
   const unlisten = listen(canvas, ctx);
@@ -90,7 +90,7 @@ async function start() {
 }
 
 start().catch(error => {
-  canvas.replaceWith('Could not start WebGPU. Check browser support and the console.');
+  canvas.replaceWith('Could not start WebGPU or WebGL2. Check browser support and the console.');
   console.error(error);
 });
 ```
@@ -113,7 +113,7 @@ Run `npx vite` and open the local URL it prints. The panel straddles the line be
 
 | Symptom | What to check |
 | --- | --- |
-| WebGPU fails to start | Check `window.isSecureContext` and `navigator.gpu` in the browser console. `Renderer.create()` also needs an available adapter and device. |
+| WebGPU fails to start | `createRenderer()` tries WebGL2 automatically. Check `window.isSecureContext` and `navigator.gpu` in the browser console. `Renderer.create()` also needs an available adapter and device. |
 | Glass appears flat | Try the two-color backdrop above. A uniform color hides refraction. For an image, wait for decoding and check cross-origin permissions. |
 | Text is missing or measured incorrectly | Set `ctx.glyphs = renderer.text` before laying out controls. |
 | Input lands in the wrong place | Keep CSS dimensions separate from canvas pixel dimensions. Pass the same `ppp` to `begin` and `render`. Attach `listen` once. |

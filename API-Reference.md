@@ -2,10 +2,15 @@
 
 Import from `@abirwalker/web-glass`. The package includes TypeScript declarations. The links below open the implementation and option types for each control. Names beginning with `ui.` are methods on [Ui](https://github.com/abirwalker/web-glass/blob/main/src/ui/ui.ts).
 
+## HTML controls
+
+Import `attachGlass` and `createGlassLayer` from `@abirwalker/web-glass/dom`. See [DOM controls](https://github.com/abirwalker/web-glass/wiki/DOM-controls) for backdrop requirements, press animation and cleanup.
+
 ## Canvas and frame loop
 
 | API | Use |
 | --- | --- |
+| [`await createRenderer(canvas)`](https://github.com/abirwalker/web-glass/blob/main/src/gpu/webgl.ts) | Try WebGPU first, then WebGL2. Pass `"webgpu"` or `"webgl2"` as the second argument to require a specific backend. |
 | [`await Renderer.create(canvas)`](https://github.com/abirwalker/web-glass/blob/main/src/gpu/renderer.ts) | Request a WebGPU device and configure the output canvas. Handle rejection if unavailable. |
 | [`new Context(theme?)`](https://github.com/abirwalker/web-glass/blob/main/src/ui/context.ts) | Owns input, focus, time and the paint list. Assign `ctx.glyphs = renderer.text` for text layout. |
 | [`listen(canvas, ctx)`](https://github.com/abirwalker/web-glass/blob/main/src/ui/dom.ts) | Connect pointer, keyboard, clipboard, text input and accessibility. Returns a cleanup function. |

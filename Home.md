@@ -1,9 +1,10 @@
 # web-glass documentation
 
-Build a glass panel with a working button, then add controls to it. These examples use [@abirwalker/web-glass 0.1.0](https://www.npmjs.com/package/@abirwalker/web-glass/v/0.1.0).
+Build a glass panel with a working button, then add controls to it. These examples use [@abirwalker/web-glass 0.2.0](https://www.npmjs.com/package/@abirwalker/web-glass/v/0.2.0).
 
 | I want to… | Start here |
 | --- | --- |
+| Add glass to an HTML button | [DOM controls](https://github.com/abirwalker/web-glass/wiki/DOM-controls) |
 | Run a small example | [Your first panel](https://github.com/abirwalker/web-glass/wiki/Getting-Started#your-first-panel) |
 | Understand state, resizing and cleanup | [How a frame works](https://github.com/abirwalker/web-glass/wiki/Getting-Started#how-a-frame-works) |
 | Add settings, lists or a confirmation dialog | [Recipes](https://github.com/abirwalker/web-glass/wiki/Recipes) |
