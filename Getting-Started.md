@@ -1,3 +1,7 @@
+Build a small counter that works with a mouse or keyboard. If you already have a button in HTML, start with [DOM controls](https://github.com/abirwalker/web-glass/wiki/DOM-controls).
+
+<img src="https://raw.githubusercontent.com/wiki/abirwalker/web-glass/images/counter.png" alt="Canvas panel with a count of one and an Add one button" width="360">
+
 ## Your first panel
 
 Use a browser with WebGPU or WebGL2. Serve the page on localhost or HTTPS to enable WebGPU where supported. This example uses Vite to serve two files. With Node.js 22.18 or later, start in a new directory:
@@ -8,7 +12,9 @@ npm install @abirwalker/web-glass@0.2.0
 npm install -D vite
 ```
 
-Create `index.html`:
+### 1. Give the canvas a size
+
+Create **`index.html`**. CSS sets the visible size. The frame callback will set the physical pixel dimensions.
 
 ```html
 <!doctype html>
@@ -26,7 +32,9 @@ Create `index.html`:
 </html>
 ```
 
-Create `main.ts` alongside it:
+### 2. Draw the counter
+
+Create **`main.ts`** alongside it. The second canvas stays offscreen. Its two colors make it easy to see what happens at the glass edge.
 
 ```ts
 import {
@@ -95,7 +103,9 @@ start().catch(error => {
 });
 ```
 
-Run `npx vite` and open the local URL it prints. The panel straddles the line between two colors. Click **Add one** to increment the count. To try the keyboard, reload the page, press Tab to focus the button, then press Space.
+### 3. Try it
+
+Run `npx vite` and open the local URL it prints. Click **Add one** to increment the count. To try the keyboard, reload the page, press Tab to focus the button, then press Space. Resize the window and check that the panel stays centered.
 
 ## How a frame works
 
@@ -107,7 +117,7 @@ Run `npx vite` and open the local URL it prints. The panel straddles the line be
 
 **Ask for another frame when needed.** The loop sleeps when the UI settles. In the counter, the label was drawn before the click changed `count`, so `ctx.requestRepaint()` schedules the updated label. For a fetch result or another change outside the frame, call `loop.wake()`. For a timed update, use `ctx.requestRepaintAfter(seconds)`.
 
-**Clean up on unmount.** In a component, keep the function returned by `await start()` and call it when removing the canvas. It stops resize notifications, animation frames and input before releasing GPU resources. `renderer.destroy()` also destroys its device.
+**Clean up on unmount.** In a component, replace the final `start().catch(...)` call with your mount logic. Keep the function returned by `await start()` and call it when removing the canvas. It stops resize notifications, animation frames and input before releasing GPU resources. The WebGPU renderer also destroys its device.
 
 ## Troubleshooting
 
@@ -120,4 +130,4 @@ Run `npx vite` and open the local URL it prints. The panel straddles the line be
 | A value changes only after moving the mouse | Call `loop.wake()` after changing application state outside the frame. |
 | TypeScript cannot find WebGPU types | Use a current TypeScript version with the DOM library enabled. Check which TypeScript version your editor uses. |
 
-Next: [add controls to the panel](https://github.com/abirwalker/web-glass/wiki/Recipes) or [browse the API](https://github.com/abirwalker/web-glass/wiki/API-Reference).
+Next: [add controls to the panel](https://github.com/abirwalker/web-glass/wiki/Recipes) · [check renderer fallback](https://github.com/abirwalker/web-glass/wiki/Rendering) · [browse the API](https://github.com/abirwalker/web-glass/wiki/API-Reference).

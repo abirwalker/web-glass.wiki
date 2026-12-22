@@ -1,10 +1,23 @@
-[Documentation](https://github.com/abirwalker/web-glass/wiki/Home) · [Recipes](https://github.com/abirwalker/web-glass/wiki/Recipes) · [Public exports](https://github.com/abirwalker/web-glass/blob/main/src/index.ts)
+**Canvas:** `@abirwalker/web-glass` · **HTML:** `@abirwalker/web-glass/dom`
 
-Import from `@abirwalker/web-glass`. The package includes TypeScript declarations. The links below open the implementation and option types for each control. Names beginning with `ui.` are methods on [Ui](https://github.com/abirwalker/web-glass/blob/main/src/ui/ui.ts).
+[Layout](#layout) · [Controls](#controls) · [Text and media](#text-images-and-progress) · [Scrolling](#scrolling-and-drag-and-drop) · [Menus](#menus-dialogs-and-notifications) · [Drawing](#appearance-and-drawing) · [Keyboard](#keyboard-and-accessibility)
+
+Both entry points ship TypeScript declarations. Widget links open their option types and implementations. Names beginning with `ui.` are methods on [Ui](https://github.com/abirwalker/web-glass/blob/main/src/ui/ui.ts).
 
 ## HTML controls
 
-Import `attachGlass` and `createGlassLayer` from `@abirwalker/web-glass/dom`. See [DOM controls](https://github.com/abirwalker/web-glass/wiki/DOM-controls) for backdrop requirements, press animation and cleanup.
+| API | Returns or performs |
+| --- | --- |
+| `attachGlass(element, options?)` | Applies a browser filter. Returns a function to detach it. |
+| `createGlassLayer(options?)` | Creates a shared layer. Supply `backdrop` for GPU rendering. |
+| `layer.attach(element, options?)` | Attaches one control. Returns a function to detach it. |
+| `layer.detach(element)` | Removes the effect from that element. |
+| `await layer.ready`, `layer.mode` | Wait for initialization, then read the current rendering path. |
+| `layer.invalidate()` | Requests a redraw on the next frame. |
+| `layer.capture()` | Captures a canvas source before its drawing buffer is discarded. |
+| `layer.destroy()` | Detaches all controls and releases resources. |
+
+[Control and layer options](https://github.com/abirwalker/web-glass/wiki/DOM-controls#options) · [HTML example](https://github.com/abirwalker/web-glass/wiki/DOM-controls) · [Source](https://github.com/abirwalker/web-glass/blob/main/src/dom.ts)
 
 ## Canvas and frame loop
 
@@ -20,7 +33,7 @@ Import `attachGlass` and `createGlassLayer` from `@abirwalker/web-glass/dom`. Se
 | `ctx.end()` | Finish the frame before rendering. |
 | `renderer.render(backdrop, ctx.paint, options)` | Draw over an external image source such as a canvas. `FrameOptions` requires `ppp` and accepts `light` and `time` in seconds. |
 | `renderer.passes()` | Number of glass passes in the rendered frame. Overlapping layers can require more passes. |
-| `renderer.destroy()` | Release renderer resources and destroy the device. Stop the loop and listeners first. |
+| `renderer.destroy()` | Release renderer resources. WebGPU also destroys the device. Stop the loop and listeners first. |
 
 See [Your first panel](https://github.com/abirwalker/web-glass/wiki/Getting-Started#your-first-panel) for the complete setup.
 

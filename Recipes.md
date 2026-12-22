@@ -1,15 +1,27 @@
-[Documentation](https://github.com/abirwalker/web-glass/wiki/Home) · [API reference](https://github.com/abirwalker/web-glass/wiki/API-Reference)
+[Settings](#settings-and-live-feedback) · [Search](#search-a-list) · [Virtual rows](#scroll-through-100000-rows) · [Navigation](#reorder-navigation) · [Drag and drop](#drag-a-note-to-a-destination) · [Undo](#confirm-a-reset-and-offer-undo)
+
+![Three examples: a volume setting with a gauge, searchable cities and a reorderable navigation list](https://raw.githubusercontent.com/wiki/abirwalker/web-glass/images/recipes.png)
+
+## Set up the examples
 
 Each recipe builds on [Your first panel](https://github.com/abirwalker/web-glass/wiki/Getting-Started#your-first-panel). Try one at a time:
 
-1. Move the recipe's `import` line to the top of `main.ts`.
+1. Add the recipe's `import` line at the top of `main.ts`, keeping the original imports.
 2. Paste the rest inside `start()`, just above `const loop = runFrames(...)`. Only the last recipe needs the counter's `add` and `count` variables.
 3. Replace the entire `ui.panel(...)` call in the frame callback with `draw(ui)`.
-4. Give the controls more room: set `panel.rect = rect((width - 260) / 2, (height - 300) / 2, 260, 300)`.
+4. Give the controls more room. The end of the frame callback should look like this:
+
+```typescript
+const ui = new Ui(ctx, ctx.screen);
+panel.rect = rect((width - 260) / 2, (height - 300) / 2, 260, 300);
+draw(ui);
+ctx.end();
+renderer.render(backdrop, ctx.paint, { ppp });
+```
 
 ## Settings and live feedback
 
-`settingsRow` gives its first trailing control the row title as its accessible name. Give a standalone slider its own name. The slider and gauge both take a fraction from 0 to 1.
+Drag the volume slider, then turn on **Mute**. The gauge drops to zero while the slider remembers the volume. `settingsRow` names its first trailing control after the row. Give a standalone slider its own accessible name.
 
 ```ts
 import { Slider, Switch } from '@abirwalker/web-glass';
@@ -30,7 +42,7 @@ function draw(ui: Ui) {
 
 ## Search a list
 
-`textField` reports edits and submission separately. Keep the `TextField` instance so focus, selection and the caret survive filtering.
+Type **li** to narrow the list to Dublin, Lima and Lisbon. `textField` reports edits and submission separately. Keep the `TextField` instance so focus, selection and the caret survive filtering.
 
 ```ts
 import { ScrollArea, TextField } from '@abirwalker/web-glass';
