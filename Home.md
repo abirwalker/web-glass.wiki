@@ -1,6 +1,8 @@
-[![Glass buttons, a segmented control, switch, slider and stepper](https://raw.githubusercontent.com/wiki/abirwalker/web-glass/images/controls.png)](https://github.com/abirwalker/web-glass/wiki/API-Reference#controls)
+[![Open the playground to try glass buttons, a switch, slider and stepper](https://raw.githubusercontent.com/wiki/abirwalker/web-glass/images/controls.png)](https://abirwalker.github.io/web-glass/)
 
 **web-glass** is a TypeScript library for adding Liquid Glass to HTML elements and building interactive controls on a canvas.
+
+**[Open the playground](https://abirwalker.github.io/web-glass/)** · [HTML controls](https://abirwalker.github.io/web-glass/#html) · [Compare buttons](https://abirwalker.github.io/web-glass/#buttons)
 
 ```sh
 npm install @abirwalker/web-glass

@@ -127,4 +127,4 @@ Call `detach()` for one control or `layer.destroy()` for the whole group. In a c
 | `refraction` | Override the material's light bending. |
 | `dispersion` | Override color separation on the GPU paths. |
 
-[Motion demo source](https://github.com/abirwalker/web-glass/blob/main/demo/dom.ts) · [Compare HTML and canvas buttons](https://github.com/abirwalker/web-glass/blob/main/demo/buttons.ts)
+[Try the motion demo](https://abirwalker.github.io/web-glass/#html) · [Compare HTML and canvas buttons](https://abirwalker.github.io/web-glass/#buttons) · [Motion demo source](https://github.com/abirwalker/web-glass/blob/main/demo/dom.ts)
